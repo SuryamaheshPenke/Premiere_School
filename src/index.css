@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Primary Navy Blue */
+    --primary: 225 57% 15%;
+    --primary-foreground: 45 80% 85%;
+
+    /* Secondary Purple */
+    --secondary: 260 50% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Background - White */
+    --background: 0 0% 100%;
+    --foreground: 225 57% 15%;
+
+    /* Card - Glassmorphism */
+    --card: 260 40% 20%;
+    --card-foreground: 0 0% 100%;
+
+    /* Accent - Golden/Cream */
+    --accent: 40 65% 70%;
+    --accent-foreground: 225 57% 15%;
+
+    /* Golden highlight */
+    --golden: 40 65% 70%;
+    --golden-dark: 35 60% 55%;
+
+    /* Muted */
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 10% 40%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 57% 15%;
+
+    /* Destructive */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Border & Input */
+    --border: 220 15% 85%;
+    --input: 260 30% 35%;
+    --ring: 40 65% 70%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(225 57% 15%) 0%, hsl(260 50% 25%) 50%, hsl(280 45% 30%) 100%);
+    --gradient-golden: linear-gradient(135deg, hsl(40 65% 75%) 0%, hsl(35 60% 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsla(260 40% 30% / 0.8) 0%, hsla(260 40% 20% / 0.9) 100%);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 225 57% 8%;
+    --foreground: 0 0% 98%;
+    --card: 260 40% 15%;
+    --card-foreground: 0 0% 98%;
+    --popover: 225 57% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 40 65% 70%;
+    --primary-foreground: 225 57% 15%;
+    --secondary: 260 30% 30%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 20% 20%;
+    --muted-foreground: 220 15% 65%;
+    --accent: 40 65% 70%;
+    --accent-foreground: 225 57% 15%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 20% 25%;
+    --input: 260 30% 25%;
+    --ring: 40 65% 70%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* Skip to content link for accessibility */
+  .skip-link {
+    @apply absolute left-0 top-0 z-[9999] -translate-y-full bg-accent px-4 py-2 text-accent-foreground transition-transform focus:translate-y-0;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@layer components {
+  /* Hero gradient background */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  /* Golden gradient */
+  .golden-gradient {
+    background: var(--gradient-golden);
+  }
+
+  /* Glass card effect */
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsla(260 40% 50% / 0.3);
+  }
+
+  /* Laurel wreath decorations */
+  .laurel-left,
+  .laurel-right {
+    @apply absolute top-0 h-full w-16 bg-contain bg-center bg-no-repeat opacity-90;
+  }
+
+  /* Continuous scroll animation for logos */
+  .logo-scroll {
+    animation: scroll-left 30s linear infinite;
+  }
+
+  .logo-scroll-reverse {
+    animation: scroll-right 30s linear infinite;
+  }
+
+  .logo-scroll:hover,
+  .logo-scroll-reverse:hover,
+  .logo-scroll:focus-within,
+  .logo-scroll-reverse:focus-within {
+    animation-play-state: paused;
+  }
+
+  /* Slider controls */
+  .slider-control {
+    @apply flex h-12 w-12 items-center justify-center rounded-full border-2 border-accent bg-transparent text-accent transition-all hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground disabled:opacity-50;
+  }
+
+  /* Pagination dots */
+  .pagination-dot {
+    @apply h-3 w-3 rounded-full border-2 border-accent bg-transparent transition-all;
+  }
+
+  .pagination-dot.active {
+    @apply bg-accent;
+  }
+}
+
+@layer utilities {
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    .logo-scroll,
+    .logo-scroll-reverse {
+      animation: none !important;
+    }
+  }
+}
+
+/* Keyframes */
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsla(40, 65%, 70%, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsla(40, 65%, 70%, 0.5);
+  }
+}
